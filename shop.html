@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Products — VelaMart HTML5 Template</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-bag-heart-fill text-warning me-1"></i>Vela<span>Mart</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Shop All</a></li>
+                    <li class="nav-item"><a class="nav-link" href="track-order.html">Track Order</a></li>
+                </ul>
+                <a href="cart.html" class="btn btn-outline-light btn-sm position-relative">
+                    <i class="bi bi-cart3 fs-6"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-cream py-4 border-bottom">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h2 class="fw-bold text-teal mb-1">Shop Products</h2>
+                <p class="text-muted small mb-0">Showing <span id="totalCount">0</span> results</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <label class="small fw-semibold text-muted">Sort:</label>
+                <select id="sortSelect" class="form-select form-select-sm" style="width: 185px;">
+                    <option value="latest">Newest First</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="most_selling">Most Selling</option>
+                    <option value="most_reviewed">Most Reviewed</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold text-teal mb-0"><i class="bi bi-sliders me-1"></i> Filters</h6>
+                        <a href="shop.html" class="small text-coral text-decoration-none">Reset</a>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Search</label>
+                        <input type="text" id="filterSearch" class="form-control form-control-sm" placeholder="Keyword...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Category</label>
+                        <select id="filterCat" class="form-select form-select-sm">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="home-living">Home &amp; Living</option>
+                            <option value="beauty-care">Beauty &amp; Care</option>
+                            <option value="sports-fitness">Sports &amp; Fitness</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Brand</label>
+                        <select id="filterBrand" class="form-select form-select-sm">
+                            <option value="">All Brands</option>
+                            <option value="novatech">NovaTech</option>
+                            <option value="urbancraft">UrbanCraft</option>
+                            <option value="lumina">Lumina</option>
+                            <option value="apexgear">ApexGear</option>
+                            <option value="velvetaura">VelvetAura</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="filterFeatured">
+                        <label class="form-check-label small" for="filterFeatured">Featured Only</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="filterNew">
+                        <label class="form-check-label small" for="filterNew">New Arrivals Only</label>
+                    </div>
+                    <button type="button" class="btn btn-teal btn-sm w-100" onclick="applyShopFilters()">Apply Filters</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="row g-4" id="shopGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal"></button>
+                    <div class="row g-0">
+                        <div class="col-md-6 bg-light p-4 d-flex flex-column align-items-center justify-content-center">
+                            <img id="qvMainImg" src="assets/images/products/prod-nova-pro-wireless-headphones-1.jpg" class="img-fluid rounded-3 mb-3" style="max-height: 300px; object-fit: cover;" alt="Product">
+                            <div class="d-flex gap-2 flex-wrap justify-content-center" id="qvThumbs"></div>
+                        </div>
+                        <div class="col-md-6 p-4 d-flex flex-column justify-content-center">
+                            <span class="badge bg-sage-soft text-teal mb-2 align-self-start" id="qvCategory"></span>
+                            <h4 class="fw-bold text-teal mb-1" id="qvTitle"></h4>
+                            <div class="small text-warning mb-2" id="qvRating"></div>
+                            <div class="mb-3"><span class="fs-4 fw-bold text-coral" id="qvPrice"></span> <del class="text-muted ms-2" id="qvOldPrice"></del></div>
+                            <p class="text-muted small mb-3" id="qvDesc"></p>
+                            <div class="small mb-3">Stock: <span class="fw-semibold" id="qvStock"></span></div>
+                            <div class="d-flex gap-2">
+                                <input type="number" id="qvQty" class="form-control" value="1" min="1" style="width: 80px;">
+                                <button class="btn btn-coral flex-grow-1" id="qvAddCartBtn"><i class="bi bi-cart-plus me-1"></i> Add to Cart</button>
+                            </div>
+                            <a href="product-detail.html" id="qvDetailsLink" class="btn btn-link text-teal btn-sm mt-2 text-start px-0">View Full Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="frontToastContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('category')) document.getElementById('filterCat').value = params.get('category');
+        if (params.get('brand')) document.getElementById('filterBrand').value = params.get('brand');
+        if (params.get('q')) document.getElementById('filterSearch').value = params.get('q');
+        if (params.get('featured')) document.getElementById('filterFeatured').checked = true;
+        if (params.get('new_arrival')) document.getElementById('filterNew').checked = true;
+        if (params.get('sort')) document.getElementById('sortSelect').value = params.get('sort');
+
+        function applyShopFilters() {
+            const q = document.getElementById('filterSearch').value.toLowerCase().trim();
+            const cat = document.getElementById('filterCat').value;
+            const brand = document.getElementById('filterBrand').value;
+            const feat = document.getElementById('filterFeatured').checked;
+            const newA = document.getElementById('filterNew').checked;
+            const sort = document.getElementById('sortSelect').value;
+
+            let list = VM_CATALOG.filter(p => {
+                if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return false;
+                if (cat && p.catSlug !== cat) return false;
+                if (brand && p.brandSlug !== brand) return false;
+                if (feat && !p.featured) return false;
+                if (newA && !p.newArrival) return false;
+                return true;
+            });
+
+            if (sort === 'price_asc') list.sort((a, b) => (a.discount || a.price) - (b.discount || b.price));
+            if (sort === 'price_desc') list.sort((a, b) => (b.discount || b.price) - (a.discount || a.price));
+            if (sort === 'most_selling') list.sort((a, b) => b.sold - a.sold);
+            if (sort === 'most_reviewed') list.sort((a, b) => b.reviews - a.reviews);
+
+            document.getElementById('totalCount').textContent = list.length;
+            document.getElementById('shopGrid').innerHTML = list.length
+                ? list.map(p => `<div class="col-6 col-md-4">${renderProductCard(p)}</div>`).join('')
+                : `<div class="col-12 text-center py-5"><h5 class="text-teal">No products found</h5></div>`;
+        }
+
+        ['filterSearch', 'filterCat', 'filterBrand', 'filterFeatured', 'filterNew', 'sortSelect'].forEach(id => {
+            document.getElementById(id).addEventListener('change', applyShopFilters);
+        });
+        applyShopFilters();
+    </script>
+</body>
+</html>
