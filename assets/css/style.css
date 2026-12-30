@@ -1,0 +1,274 @@
+/* ==========================================================================
+   VelaMart - Modern Curated Ecommerce HTML5 Template
+   Color Palette: #244855 | #E64833 | #874F41 | #90AEAD | #FBE9D0
+   ========================================================================== */
+
+:root {
+    --c-teal: #244855;
+    --c-coral: #E64833;
+    --c-brown: #874F41;
+    --c-sage: #90AEAD;
+    --c-cream: #FBE9D0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #fdfaf6;
+    color: #1f2d33;
+    overflow-x: hidden;
+}
+
+/* 1. Top Bar & Navbar */
+.top-bar {
+    background: var(--c-brown);
+    color: var(--c-cream);
+    font-size: 0.82rem;
+    padding: 0.45rem 0;
+}
+
+.main-navbar {
+    background-color: var(--c-teal);
+    box-shadow: 0 4px 20px rgba(36, 72, 85, 0.18);
+}
+
+.main-navbar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--c-cream);
+    letter-spacing: -0.5px;
+}
+
+.main-navbar .navbar-brand span {
+    color: var(--c-coral);
+}
+
+.main-navbar .nav-link {
+    color: rgba(251, 233, 208, 0.88);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: #ffffff;
+}
+
+/* 2. Theme Buttons & Utilities */
+.btn-coral {
+    background-color: var(--c-coral);
+    border-color: var(--c-coral);
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-coral:hover {
+    background-color: #cf3b27;
+    border-color: #cf3b27;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(230, 72, 51, 0.35);
+}
+
+.btn-teal {
+    background-color: var(--c-teal);
+    border-color: var(--c-teal);
+    color: var(--c-cream);
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-teal:hover {
+    background-color: #1b3843;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.bg-cream { background-color: var(--c-cream) !important; }
+.bg-sage-soft { background-color: rgba(144, 174, 173, 0.16) !important; }
+.text-teal { color: var(--c-teal) !important; }
+.text-coral { color: var(--c-coral) !important; }
+.text-brown { color: var(--c-brown) !important; }
+
+/* 3. Motion & Scroll Animations */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+    animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 4. Product Card */
+.product-card {
+    border: 1px solid rgba(144, 174, 173, 0.28);
+    border-radius: 1rem;
+    background: #ffffff;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 34px rgba(36, 72, 85, 0.14);
+}
+
+.product-thumb-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #f6f2eb;
+    aspect-ratio: 1 / 1;
+}
+
+.product-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-thumb-wrap img {
+    transform: scale(1.08);
+}
+
+.product-actions-overlay {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-actions-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.badge-discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--c-coral);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+}
+
+.badge-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--c-teal);
+    color: var(--c-cream);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+}
+
+/* 5. Category & Brand Cards */
+.category-pill-card {
+    background: #ffffff;
+    border: 1px solid rgba(144, 174, 173, 0.35);
+    border-radius: 1rem;
+    padding: 1.1rem;
+    text-align: center;
+    transition: all 0.28s ease;
+    text-decoration: none;
+    color: var(--c-teal);
+    display: block;
+}
+
+.category-pill-card:hover {
+    border-color: var(--c-coral);
+    background: var(--c-cream);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(135, 79, 65, 0.12);
+}
+
+.category-pill-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+    border: 3px solid var(--c-cream);
+}
+
+/* 6. Product Detail Zoom */
+.zoom-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #f6f2eb;
+    cursor: zoom-in;
+}
+
+.zoom-container img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    transition: transform 0.2s ease-out;
+}
+
+.thumb-btn {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 0.65rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.thumb-btn.active,
+.thumb-btn:hover {
+    border-color: var(--c-coral);
+}
+
+.star-input i {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: #cccccc;
+}
+
+.star-input i.active {
+    color: #f59e0b;
+}
+
+/* 7. Footer */
+.main-footer {
+    background-color: var(--c-teal);
+    color: var(--c-cream);
+}
+
+.main-footer a {
+    color: rgba(251, 233, 208, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.main-footer a:hover {
+    color: var(--c-coral);
+}
